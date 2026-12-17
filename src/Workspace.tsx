@@ -1078,6 +1078,16 @@ export function Query({ back }: { back: () => void }) {
     [result, show] = useState<any>(),
     [busy, loading] = useState(false),
     [key, secret] = useState("");
+  const queryId = React.useRef(0);
+  const cancel = () => {
+    queryId.current++;
+    show(null);
+    loading(false);
+  };
+  const changeParams = (next: Record<string, string>) => {
+    cancel();
+    edit(next);
+  };
   const tool = catalog.find((t) => t.name === n);
   const needKey =
     !!tool && /historicalTrades|historicalBlockTrades/.test(tool.path);
@@ -1105,12 +1115,16 @@ export function Query({ back }: { back: () => void }) {
         throw Error("参数错误 " + p.label);
       params[p.name] = v;
     }
+    const id = ++queryId.current;
+    const publish = (data: any) => {
+      if (id === queryId.current) show(data);
+    };
     loading(true);
     show(null);
     try {
       if (E.prefs.pluginFirst || family === "reports") {
         if (!E.prefs.mcp) throw Error("请先配置独立 MCP 服务或导入快照");
-        show({
+        publish({
           source: "MCP",
           data: await mcp(
             E.prefs.mcp,
@@ -1121,7 +1135,7 @@ export function Query({ back }: { back: () => void }) {
         });
       } else {
         if (needKey && !key) throw Error("此查询需要只读 API Key");
-        show(
+        publish(
           await E.api.route(
             family,
             tool.path,
@@ -1131,8 +1145,10 @@ export function Query({ back }: { back: () => void }) {
           ),
         );
       }
+    } catch (e) {
+      if (id === queryId.current) throw e;
     } finally {
-      loading(false);
+      if (id === queryId.current) loading(false);
     }
   };
   return (
@@ -1143,7 +1159,7 @@ export function Query({ back }: { back: () => void }) {
           tool
             ? () => {
                 choose("");
-                show(null);
+                cancel();
                 secret("");
               }
             : back
@@ -1198,14 +1214,17 @@ export function Query({ back }: { back: () => void }) {
                       items={p.required ? p.enum : ["不限", ...p.enum]}
                       value={values[p.name] || "不限"}
                       onChange={(v) =>
-                        edit({ ...values, [p.name]: v === "不限" ? "" : v })
+                        changeParams({
+                          ...values,
+                          [p.name]: v === "不限" ? "" : v,
+                        })
                       }
                     />
                   ) : (
                     <Field
                       placeholder={p.name}
                       value={values[p.name] || ""}
-                      set={(v) => edit({ ...values, [p.name]: v })}
+                      set={(v) => changeParams({ ...values, [p.name]: v })}
                     />
                   )}
                 </View>
@@ -1218,15 +1237,17 @@ export function Query({ back }: { back: () => void }) {
                   set={secret}
                 />
               )}
-              <Btn disabled={busy} onPress={() => guard(run)}>
-                {busy ? "正在查询…" : "获取数据"}
+              <Btn onPress={() => (busy ? cancel() : guard(run))}>
+                {busy ? "取消查询" : "获取数据"}
               </Btn>
               <Btn
                 mode="soft"
                 onPress={() =>
                   guard(async () => {
+                    cancel();
+                    const id = queryId.current;
                     const data = await pick();
-                    if (data)
+                    if (data && queryId.current === id)
                       show({
                         source: "导入快照 · 非实时",
                         data: data[n] ?? data,

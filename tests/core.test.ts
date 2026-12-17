@@ -13,6 +13,28 @@ import {
   capFor,
 } from "../src/core";
 import { Book } from "../src/depth";
+import { fedItems, beaDates, missingEvidence } from "../src/official";
+test("Fed CDATA and trusted source", () => {
+  const link = "https://www.federalreserve.gov/statement";
+  const policy = fedItems(
+    "<item><title>FOMC statement</title><link><![CDATA[" +
+      link +
+      "]]></link></item><item><link>https://example.org/</link><title>ignore</title></item>",
+  );
+  assert.equal(policy.length, 1);
+  assert.equal(policy[0].url, link);
+});
+test("PCE schedule follows publication year, separate from missing payroll data", () => {
+  const events = beaDates(
+    '<th>Year 2027</th><tr><td><div class="release-date">January 8</div><small>8:30 AM</small></td><td class="release-title">Personal Income and Outlays, December 2026</td></tr>',
+    "test",
+  );
+  assert.equal(events[0].time, "2027-01-08 8:30 AM 美东");
+  const m = { events, series: [], policy: [] };
+  assert.deepEqual(missingEvidence("PCE 何时发布", m), []);
+  assert.deepEqual(missingEvidence("非农影响", m), ["非农"]);
+  assert.deepEqual(missingEvidence("PCE 数据", m), ["PCE"]);
+});
 for (const d of periods)
   test("UTC " + d + " closed vs forming and gap", () => {
     const step = duration[d],

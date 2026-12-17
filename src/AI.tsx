@@ -21,6 +21,7 @@ import {
   Empty,
   MarketSwitch,
 } from "./ui";
+import { missingEvidence } from "./official";
 import { engine as E } from "./engine";
 import { label, Market, price, now, stamp, fail } from "./core";
 import { load, save, share } from "./storage";
@@ -245,11 +246,9 @@ export function AI({ target, go }: { target: string; go: Go }) {
         controller.signal,
         say,
       );
-      if (
-        /非农|利率决议|议息|CPI|PCE|失业率/i.test(prompt) &&
-        (!facts.macro.series.length || facts.macro.gaps.length)
-      )
-        throw Error("宏观资料不完整，已暂停本次分析");
+      const missing = missingEvidence(resume?.q || prompt, facts.macro);
+      if (missing.length)
+        throw Error(missing.join("、") + " 资料不完整，已暂停本次分析");
       if (controller.signal.aborted) throw Error("已停止");
       say("行情已核对，等待 DeepSeek…");
       const u = { ...daily, requests: daily.requests + 1 };

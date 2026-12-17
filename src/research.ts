@@ -17,11 +17,7 @@ const names: Record<string, string> = {
 };
 const fed = "https://www.federalreserve.gov",
   bls = "https://www.bls.gov/schedule/news_release/bls.ics";
-const text = (t: string) =>
-  t
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;|\s+/g, " ")
-    .trim();
+import { cleanText as text, fedItems, beaDates } from "./official";
 export type Macro = {
   at: number;
   series: {
@@ -128,13 +124,7 @@ export async function getMacro(force = false) {
   };
   const policy = async () => {
     const rss = await request(fed + "/feeds/press_monetary.xml");
-    for (const item of rss.split("<item>").slice(1, 10)) {
-      const val = (tag: string) =>
-        text(item.split("<" + tag + ">")[1]?.split("</" + tag + ">")[0] || "");
-      const url = val("link");
-      if (url.startsWith(fed + "/"))
-        result.policy.push({ title: val("title"), url, date: val("pubDate") });
-    }
+    result.policy.push(...fedItems(rss));
     if (!result.policy.length) throw Error("暂无政策正文");
     const latest = result.policy.find((p) =>
       p.title.toLowerCase().includes("statement"),
@@ -178,16 +168,32 @@ export async function getMacro(force = false) {
     }
     if (!count) throw Error("未取得议息日期");
   };
+  const bea = async () => {
+    const urls = ["https://www.bea.gov/news/schedule/full"];
+    if (new Date().getUTCMonth() >= 10)
+      urls.push("https://www.bea.gov/news/schedule/next-year");
+    const entries = await Promise.allSettled(
+      urls.map(async (url) => beaDates(await request(url), url)),
+    );
+    const dates = entries.flatMap((v) =>
+      v.status === "fulfilled" ? v.value : [],
+    );
+    if (!dates.length) throw Error("未取得个人收入与支出日程");
+    result.events.push(...dates);
+  };
   const tasks = await Promise.allSettled([
     fred(),
     labor(),
     policy(),
     calendar(),
+    bea(),
   ]);
   tasks.forEach((v, i) => {
     if (v.status === "rejected")
       result.gaps.push(
-        ["FRED", "BLS", "美联储声明", "议息日历"][i] + " · " + fail(v.reason),
+        ["FRED", "BLS", "美联储声明", "议息日历", "BEA"][i] +
+          " · " +
+          fail(v.reason),
       );
   });
   result.events = result.events
