@@ -38,7 +38,7 @@ jobs:
           mkdir -p Payload
           ditto "$RUNNER_TEMP/Device/Build/Products/Release-iphoneos/BMonitor.app" Payload/BMonitor.app
           test -s Payload/BMonitor.app/main.jsbundle
-          lipo -verify_arch arm64 Payload/BMonitor.app/BMonitor
+          lipo Payload/BMonitor.app/BMonitor -verify_arch arm64
           python3 - <<'PY'
           import plistlib
           with open('Payload/BMonitor.app/Info.plist','rb') as f:
