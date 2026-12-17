@@ -136,7 +136,7 @@ export function Btn({
         style,
       ]}
     >
-      {typeof children === "string" ? (
+      {!React.isValidElement(children) ? (
         <T
           bold
           size={14}

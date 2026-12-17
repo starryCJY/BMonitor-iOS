@@ -105,7 +105,7 @@ export class Speed {
     this.prices[i] = price;
     this.last = event;
   }
-  rate(seconds: number, clock: number) {
+  sample(seconds: number, clock: number) {
     if (!this.last || Math.abs(clock - this.last) > 5000) return;
     const target = clock - seconds * 1000;
     for (
@@ -115,13 +115,25 @@ export class Speed {
     ) {
       const j = t % 308,
         delta = target - this.times[j];
-      if (delta >= 0 && delta <= 3500 && this.prices[j])
-        return (
+      if (delta >= 0 && delta <= 3500 && this.prices[j]) {
+        const elapsed = (clock - this.times[j]) / 1000;
+        const change =
           (this.prices[Math.floor(this.last / 1000) % 308] / this.prices[j] -
             1) *
-          100
-        );
+          100;
+        return {
+          change,
+          elapsed,
+          perMinute: (change * 60) / elapsed,
+          startPrice: this.prices[j],
+          startTime: this.times[j],
+          sampledAt: clock,
+        };
+      }
     }
+  }
+  rate(seconds: number, clock: number) {
+    return this.sample(seconds, clock)?.perMinute;
   }
 }
 export type Row = {

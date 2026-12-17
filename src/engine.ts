@@ -80,6 +80,8 @@ export class Engine {
   private capBusy = false;
   private warnAt = 0;
   private reload = 0;
+  views: Record<string, Record<string, any>> = {};
+  showForming = false;
   ready = false;
   toast = (message: string) => {};
   update = () => {};
@@ -91,17 +93,22 @@ export class Engine {
   );
   async init() {
     try {
-      const [prefs, review, pause] = await Promise.all(
-        ["preferences", "review", "paused"].map(load),
+      const [prefs, review, pause, views] = await Promise.all(
+        ["preferences", "review", "paused", "views"].map(load),
       );
       if (prefs) this.prefs = validate(JSON.parse(prefs));
       if (review) this.reviews = JSON.parse(review);
       if (pause) this.api.paused = JSON.parse(pause);
+      if (views) this.views = JSON.parse(views);
     } catch {
       this.toast("本地配置读取失败，已使用默认值");
     }
     this.ready = true;
     this.update();
+  }
+  rememberView(page: string, settings: Record<string, any>) {
+    this.views[page] = settings;
+    save("views", JSON.stringify(this.views)).catch(() => {});
   }
   async configure(changes: Partial<Pref>) {
     const old = this.prefs,
@@ -113,8 +120,13 @@ export class Engine {
         old.scope !== p.scope ||
         JSON.stringify([old.quotes, old.rules, old.groups]) !==
           JSON.stringify([p.quotes, p.rules, p.groups]);
-      if (both) this.connect("spot");
-      if (both || old.rest !== p.rest || old.ws !== p.ws) {
+      const watchChanged = p.favorites.some(
+        (k) =>
+          !old.favorites.includes(k) &&
+          !p.quotes.includes(this.rows.get(k)?.quote || ""),
+      );
+      if (both || watchChanged) this.connect("spot");
+      if (both || watchChanged || old.rest !== p.rest || old.ws !== p.ws) {
         this.derivAt = 0;
         this.connect("futures");
       }
@@ -340,7 +352,7 @@ export class Engine {
     else return;
     this.history.set(k, a);
     if (closed) this.dirty.add(k);
-    if (closed || this.prefs.preview)
+    if (closed || this.prefs.preview || this.showForming)
       this.compute(
         r,
         p,
@@ -359,7 +371,8 @@ export class Engine {
     for (const d of p === "1m" ? periods.slice(0, 3) : [p]) {
       if (mode === "closed" && t % duration[d] !== 0) continue;
       if (mode !== "live") r.metrics[d] = measure(bars, d, t);
-      if (this.prefs.preview) r.live[d] = measure(bars, d, t, true);
+      if (this.prefs.preview || this.showForming)
+        r.live[d] = measure(bars, d, t, true);
       if (mode !== "load" && Math.abs(this.clock(r.market) - t) < 30000)
         this.check(r, d, mode);
     }
@@ -491,6 +504,19 @@ export class Engine {
         st.lastMeta = now();
         this.refreshCatalog(m).catch(() => {});
       }
+    }
+    // The all-market stream omits unchanged symbols. Only carry a confirmed
+    // live price forward while this connection is still delivering events.
+    for (const r of this.rows.values()) {
+      const s = this.status[r.market];
+      if (!r.speed.last) continue;
+      if (
+        !s.last ||
+        now() - s.last > 5000 ||
+        this.clock(r.market) - r.speed.last > 5000
+      )
+        r.speed = new Speed();
+      else r.speed.push(this.clock(r.market), r.price);
     }
     if (
       !this.derivBusy &&
@@ -713,7 +739,10 @@ export class Engine {
   }
 }
 export function validate(value: Partial<Pref>): Pref {
-  const p = { ...initial, ...value };
+  const p = { ...initial };
+  for (const key of Object.keys(initial) as Array<keyof Pref>)
+    if (Object.prototype.hasOwnProperty.call(value, key))
+      Object.assign(p, { [key]: value[key] });
   if (
     !["official", "pipai"].includes(p.rest) ||
     !["official", "me"].includes(p.ws)
@@ -752,7 +781,13 @@ export function validate(value: Partial<Pref>): Pref {
   if (![p.start, p.end].every((s) => /^([01]\d|2[0-3]):[0-5]\d$/.test(s)))
     throw Error("时间格式应为 HH:mm");
   if (
+    !Array.isArray(p.quotes) ||
     !p.quotes.length ||
+    !p.quotes.every((v) => typeof v === "string") ||
+    !Array.isArray(p.windows) ||
+    !Array.isArray(p.price) ||
+    !p.groups ||
+    Array.isArray(p.groups) ||
     ![...p.windows, ...p.price].every((v) => periods.includes(v))
   )
     throw Error("请检查计价币与周期");
@@ -766,10 +801,22 @@ export function validate(value: Partial<Pref>): Pref {
     !p.rules.every(
       (q) =>
         typeof q.name === "string" &&
+        typeof q.id === "string" &&
+        typeof q.scope === "string" &&
+        ["live", "closed"].includes(q.mode) &&
+        ["all", "any"].includes(q.match) &&
+        ["spot", "futures", "all"].includes(q.market) &&
+        Number.isFinite(q.cooldown) &&
+        q.cooldown >= 0 &&
         periods.includes(q.period) &&
         Array.isArray(q.conditions) &&
         q.conditions.length &&
-        q.conditions.every((c) => Number.isFinite(c.value)),
+        q.conditions.every(
+          (c) =>
+            typeof c.key === "string" &&
+            typeof c.op === "string" &&
+            Number.isFinite(c.value),
+        ),
     )
   )
     throw Error("分组或规则格式不正确");

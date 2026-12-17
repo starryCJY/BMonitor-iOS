@@ -57,6 +57,16 @@ test("5 speed windows refuse stale quotes and disconnect", () => {
   s.push(1310000, 444);
   assert.equal(s.rate(15, 1310000), undefined);
 });
+test("per-minute rate uses actual elapsed seconds including anchor tolerance", () => {
+  const s = new Speed();
+  for (let i = 0; i <= 16; i++)
+    s.push(2000000 + i * 1000, i === 16 ? 102 : 100);
+  const x = s.sample(15, 2016500)!;
+  assert.equal(x.elapsed, 15.5);
+  assert.ok(Math.abs(x.change - 2) < 1e-8);
+  assert.ok(Math.abs(x.perMinute - 120 / 15.5) < 1e-8);
+  assert.equal(s.sample(30, 2016500), undefined);
+});
 test("depth update continuity", () => {
   for (const m of ["spot", "futures"] as const) {
     const b = new Book(m);

@@ -88,14 +88,14 @@ function Hero({ m, rows, go }: { m: Market; rows: Asset[]; go: Go }) {
           <Activity size={19} color="#aad8cc" />
         </Pressable>
       </Row>
-      <Pressable onPress={() => btc && go("detail", btc.id)}>
+      <Pressable disabled={!btc} onPress={() => btc && go("detail", btc.id)}>
         <Row>
           <View style={{ flex: 1, gap: 5 }}>
             <T color="#c1e1d8" size={13} bold>
               BTC / USDT
             </T>
             <T color="#fff" size={width < 375 ? 24 : 29} number bold lines={1}>
-              {price(btc?.price || undefined)}
+              {price(btc?.at ? btc.price : undefined)}
             </T>
             <T
               size={13}
@@ -161,38 +161,108 @@ export function Markets({ page, go }: { page: string; go: Go }) {
   const home = page === "home",
     radar = page === "radar",
     favs = page === "favorites";
+  const saved = E.views[page] || {};
   const [market, setMarket] = useState<Market | "all">(
-    radar || favs ? "all" : "spot",
+    saved.market ?? (radar || favs ? "all" : "spot"),
   );
   const [query, search] = useState(""),
     [showSearch, show] = useState(false),
-    [group, g] = useState(favs ? "favorites" : "all");
-  const [mode, rank] = useState("涨幅榜"),
-    [period, per] = useState<Period | "24h">(radar ? "1m" : "24h"),
-    [windowSec, setSec] = useState(60);
-  const [sort, sortBy] = useState(radar ? "量比" : "成交额"),
-    [asc, order] = useState(false),
-    [quote, q] = useState(favs ? "全部" : "USDT");
+    [group, g] = useState<string>(
+      saved.group &&
+        Object.prototype.hasOwnProperty.call(E.prefs.groups, saved.group)
+        ? saved.group
+        : favs
+          ? "favorites"
+          : saved.group === "favorites"
+            ? "favorites"
+            : "all",
+    );
+  const [mode, rank] = useState<string>(saved.mode ?? "涨幅榜"),
+    [period, per] = useState<Period | "24h">(
+      saved.period ?? (radar ? "1m" : "24h"),
+    ),
+    [windowSec, setSec] = useState<number>(saved.windowSec ?? 60);
+  const [sort, sortBy] = useState<string>(
+      saved.sort ?? (home ? "涨跌幅" : radar ? "量比" : "成交额"),
+    ),
+    [asc, order] = useState<boolean>(saved.asc ?? false),
+    [quote, q] = useState<string>(saved.quote ?? (favs ? "全部" : "USDT"));
   const [filter, setFilter] = useState(false),
-    [min, minimum] = useState(""),
+    [min, minimum] = useState<string>(saved.min ?? ""),
     [preview, setLive] = useState(false),
-    [only, match] = useState(true);
-  const [extra, setExtra] = useState("成交额");
+    [only, match] = useState<boolean>(saved.only ?? true);
+  const [extra, setExtra] = useState<string>(saved.extra ?? "成交额");
   const speed = home && mode.includes("速"),
     sub = period === "24h" ? "1m" : period;
   useEffect(() => {
     E.setPriority("", sub);
   }, [sub]);
+  useEffect(() => {
+    E.showForming = preview;
+    return () => {
+      E.showForming = false;
+    };
+  }, [preview]);
+  useEffect(() => {
+    if (
+      group !== "all" &&
+      group !== "favorites" &&
+      !Object.prototype.hasOwnProperty.call(E.prefs.groups, group)
+    )
+      g(favs ? "favorites" : "all");
+  }, [group, E.prefs.groups]);
+  useEffect(() => {
+    E.rememberView(page, {
+      market,
+      group,
+      mode,
+      period,
+      windowSec,
+      sort,
+      asc,
+      quote,
+      min,
+      only,
+      extra,
+    });
+  }, [
+    page,
+    market,
+    group,
+    mode,
+    period,
+    windowSec,
+    sort,
+    asc,
+    quote,
+    min,
+    only,
+    extra,
+  ]);
   const data = Array.from(E.rows.values()).filter(
     (r) =>
       (market === "all" || r.market === market) &&
       r.price > 0 &&
       (quote === "全部" || r.quote === quote) &&
       r.vol >= Number(min || 0) &&
+      (!favs || E.prefs.favorites.includes(r.id)) &&
       groupHas(E.prefs, group, r.id) &&
       r.symbol.includes(query.trim().toUpperCase()),
   );
-  const valid = (r: Asset) => Math.abs(E.clock(r.market) - r.at) < 120000;
+  const clocks = { spot: E.clock("spot"), futures: E.clock("futures") };
+  const valid = (r: Asset) =>
+    speed
+      ? !!r.speed.last && Math.abs(clocks[r.market] - r.speed.last) <= 5000
+      : Math.abs(clocks[r.market] - r.at) < 120000;
+  const samples = new Map(
+    data.map(
+      (r) =>
+        [
+          r.id,
+          speed ? r.speed.sample(windowSec, clocks[r.market]) : undefined,
+        ] as const,
+    ),
+  );
   const metric = (r: Asset) => {
     const v = preview ? r.live[sub] : r.metrics[sub],
       sz = duration[sub];
@@ -207,7 +277,7 @@ export function Markets({ page, go }: { page: string; go: Go }) {
     switch (k) {
       case "涨跌幅":
         return speed
-          ? r.speed.rate(windowSec, E.clock(r.market))
+          ? samples.get(r.id)?.perMinute
           : period === "24h"
             ? r.change
             : metric(r)?.change;
@@ -223,54 +293,58 @@ export function Markets({ page, go }: { page: string; go: Go }) {
         return r.cap;
     }
   }
-  const key = home ? "涨跌幅" : sort;
-  const rows = data
-    .filter((r) => {
-      if (home) {
-        const v = val(r, key);
-        return v != null && (mode.includes("跌") ? v < 0 : v > 0);
-      }
-      if (radar) {
-        const v = metric(r);
-        return (
-          valid(r) &&
-          v?.ratio != null &&
-          (!preview || v.progress * 100 >= E.prefs.progress) &&
-          (!only ||
-            (v.ratio >= E.prefs.ratio[sub] &&
-              v.amount >= E.prefs.amount[sub] &&
-              r.vol >= E.prefs.min24))
-        );
-      }
-      return true;
-    })
-    .sort((a, b) => {
-      const x = val(a, key),
-        y = val(b, key);
-      return x == null
-        ? y == null
-          ? 0
-          : 1
-        : y == null
-          ? -1
-          : ((home ? mode.includes("跌") : asc) ? 1 : -1) * (x - y);
-    });
+  const key = sort;
+  const rows = data.filter((r) => {
+    if (home) {
+      const v = val(r, "涨跌幅");
+      return v != null && (mode.includes("跌") ? v < 0 : v > 0);
+    }
+    if (radar) {
+      const v = metric(r);
+      return (
+        valid(r) &&
+        v?.ratio != null &&
+        (!preview || v.progress * 100 >= E.prefs.progress) &&
+        (!only ||
+          (v.ratio >= E.prefs.ratio[sub] &&
+            v.amount >= E.prefs.amount[sub] &&
+            r.vol >= E.prefs.min24))
+      );
+    }
+    return true;
+  });
+  if (home) {
+    rows.sort(
+      (a, b) =>
+        (mode.includes("跌") ? 1 : -1) *
+        (val(a, "涨跌幅")! - val(b, "涨跌幅")!),
+    );
+    if (speed) rows.splice(50);
+  }
+  rows.sort((a, b) => {
+    const x = val(a, key),
+      y = val(b, key);
+    return x == null
+      ? y == null
+        ? 0
+        : 1
+      : y == null
+        ? -1
+        : (asc ? 1 : -1) * (x - y);
+  });
   const choose = (k: string) => {
-    if (home) return;
     if (sort === k) order(!asc);
     else {
       sortBy(k);
       order(false);
     }
   };
-  const sorting = (k: string) =>
-    k + (k === key && !home ? (asc ? " ↑" : " ↓") : "");
+  const sorting = (k: string) => k + (k === key ? (asc ? " ↑" : " ↓") : "");
   const status =
     market === "all" ? [E.status.spot, E.status.futures] : [E.status[market]];
   const error = status.find((s) => s.error)?.error;
   const header = (
     <>
-      {" "}
       <Title
         text={home ? "币监控" : favs ? "我的自选" : radar ? "放量雷达" : "行情"}
         right={
@@ -306,7 +380,7 @@ export function Markets({ page, go }: { page: string; go: Go }) {
                 管理分组
               </Btn>
             ) : (
-              <Btn mode="plain" onPress={() => go("settings")}>
+              <Btn mode="plain" onPress={() => go("settings", "监控")}>
                 设置阈值
               </Btn>
             )}
@@ -326,7 +400,11 @@ export function Markets({ page, go }: { page: string; go: Go }) {
             <Tabs
               items={["涨幅榜", "跌幅榜", "实时涨速", "实时跌速"]}
               value={mode}
-              onChange={rank}
+              onChange={(v: string) => {
+                rank(v);
+                sortBy("涨跌幅");
+                order(v.includes("跌"));
+              }}
             />
           </>
         )}
@@ -369,6 +447,12 @@ export function Markets({ page, go }: { page: string; go: Go }) {
             onChange={per}
           />
         )}
+        {speed && (
+          <Hint>
+            每分钟涨跌 · 就绪 {[...samples.values()].filter(Boolean).length}/
+            {data.length} · 最快 50 对
+          </Hint>
+        )}
         {radar && (
           <Hint>
             {preview
@@ -389,9 +473,12 @@ export function Markets({ page, go }: { page: string; go: Go }) {
           </Pressable>
         )}
         <Row style={{ gap: 8, paddingHorizontal: 10, paddingVertical: 6 }}>
-          <Pressable style={{ flex: 1.34 }} onPress={() => choose(extra)}>
+          <Pressable
+            style={{ flex: 1.34 }}
+            onPress={() => choose(speed ? "涨跌幅" : extra)}
+          >
             <T size={11} color={C.sub} lines={1}>
-              币种 / {sorting(extra)}
+              币种 / {speed ? "采样时长" : sorting(extra)}
             </T>
           </Pressable>
           <Pressable
@@ -407,7 +494,9 @@ export function Markets({ page, go }: { page: string; go: Go }) {
             onPress={() => choose(radar ? "量比" : "涨跌幅")}
           >
             <T size={11} color={C.sub}>
-              {speed ? "区间涨跌" : sorting(radar ? "量比" : "涨跌幅")}
+              {speed
+                ? "涨跌/分" + (key === "涨跌幅" ? (asc ? " ↑" : " ↓") : "")
+                : sorting(radar ? "量比" : "涨跌幅")}
             </T>
           </Pressable>
         </Row>
@@ -466,6 +555,9 @@ export function Markets({ page, go }: { page: string; go: Go }) {
                     <T size={11} color={C.sub} lines={1}>
                       {market === "all" ? label(r.market) + " " : ""}
                       {r.quote}
+                      {speed
+                        ? " · " + samples.get(r.id)?.elapsed.toFixed(1) + "s"
+                        : ""}
                       {r.symbol.includes("_")
                         ? " " + r.symbol.split("_")[1]
                         : ""}
@@ -518,6 +610,11 @@ export function Markets({ page, go }: { page: string; go: Go }) {
                       {radar ? ratio?.toFixed(2) + "×" : pct(delta)}
                     </T>
                   </View>
+                  {speed && (
+                    <T color={tint(delta)} size={11}>
+                      区间 {pct(samples.get(r.id)?.change)}
+                    </T>
+                  )}
                   {radar && (
                     <T color={tint(delta)} size={11}>
                       {pct(delta)}
@@ -588,13 +685,13 @@ export function Markets({ page, go }: { page: string; go: Go }) {
               value={extra}
               onChange={setExtra}
             />
-            {!home && (
+            {
               <>
                 <Heading>排序</Heading>
                 <Tabs small items={columns} value={sort} onChange={sortBy} />
                 <Toggle name="从低到高" value={asc} set={order} />
               </>
-            )}
+            }
             <Btn
               mode="soft"
               onPress={() =>
@@ -606,7 +703,12 @@ export function Markets({ page, go }: { page: string; go: Go }) {
                       market: r.market,
                       at: r.at,
                       price: r.price,
-                      change: val(r, "涨跌幅"),
+                      change: speed
+                        ? samples.get(r.id)?.change
+                        : val(r, "涨跌幅"),
+                      speed: speed
+                        ? { windowSec, ...samples.get(r.id) }
+                        : undefined,
                       volume: r.vol,
                       metric: metric(r),
                       cap: r.cap,
@@ -616,6 +718,20 @@ export function Markets({ page, go }: { page: string; go: Go }) {
               }
             >
               导出当前结果
+            </Btn>
+            <Btn
+              mode="plain"
+              onPress={() => {
+                q(favs ? "全部" : "USDT");
+                minimum("");
+                search("");
+                g(favs ? "favorites" : "all");
+                setExtra("成交额");
+                sortBy(home ? "涨跌幅" : radar ? "量比" : "成交额");
+                order(home && mode.includes("跌"));
+              }}
+            >
+              重置筛选与排序
             </Btn>
             <Btn onPress={() => setFilter(false)}>
               查看 {rows.length} 个交易对

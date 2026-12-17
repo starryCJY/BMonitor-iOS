@@ -180,7 +180,7 @@ export function AI({ target, go }: { target: string; go: Go }) {
     if (busy) return;
     const key = secrets.key;
     if (!key) {
-      go("settings");
+      go("settings", "AI 模型");
       return;
     }
     const prompt = resume ? "继续上次未完成的分析，先说明行情变化。" : q.trim();
