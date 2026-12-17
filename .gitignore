@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+.npm-cache/
+*.log
+*.tgz
+*.ipa
+.env*
+*.p12
+*.mobileprovision
+ios/
+android/
+dist/
+preview/
+src/chartBundle.json
+*.local.*
+

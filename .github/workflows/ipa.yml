@@ -1,0 +1,59 @@
+name: iPhone unsigned IPA
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: bmonitor-device
+  cancel-in-progress: false
+jobs:
+  iphone:
+    if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      CI: "1"
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install and validate
+        run: |
+          xcodebuild -version
+          npm ci --no-audit
+          npm run check
+          npm test
+      - name: Prepare native project
+        run: |
+          npx expo prebuild --platform ios --no-install
+          cd ios && pod install
+      - name: Build Release for physical iPhone
+        run: |
+          set -eo pipefail
+          xcodebuild -workspace ios/BMonitor.xcworkspace -scheme BMonitor -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/Device" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/xcodebuild.log" 2>&1 || { grep -iE 'error:|fatal error|failed|exception' "$RUNNER_TEMP/xcodebuild.log" | tail -70; tail -60 "$RUNNER_TEMP/xcodebuild.log"; exit 1; }
+          mkdir -p Payload
+          ditto "$RUNNER_TEMP/Device/Build/Products/Release-iphoneos/BMonitor.app" Payload/BMonitor.app
+          test -s Payload/BMonitor.app/main.jsbundle
+          lipo -verify_arch arm64 Payload/BMonitor.app/BMonitor
+          python3 - <<'PY'
+          import plistlib
+          with open('Payload/BMonitor.app/Info.plist','rb') as f:
+              p=plistlib.load(f)
+          print(p['MinimumOSVersion'],p['CFBundleIdentifier'],p['CFBundleSupportedPlatforms'])
+          assert tuple(map(int,p['MinimumOSVersion'].split('.'))) <= (17,7,2)
+          assert p['CFBundleSupportedPlatforms']==['iPhoneOS']
+          PY
+          ditto -c -k --norsrc --keepParent Payload BMonitor-unsigned.ipa
+          unzip -tq BMonitor-unsigned.ipa
+          shasum -a 256 BMonitor-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BMonitor-iOS-unsigned
+          path: BMonitor-unsigned.ipa
+          compression-level: 0
+          retention-days: 2
+          if-no-files-found: error

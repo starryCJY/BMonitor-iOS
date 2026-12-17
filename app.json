@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "BMonitor",
+    "slug": "bmonitor-ios",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "ios",
+      "web"
+    ],
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.starry.bmonitor",
+      "supportsTablet": false,
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "开发预览时连接本地 Expo 服务器。",
+        "CFBundleDisplayName": "币监控"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-sqlite"
+    ],
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

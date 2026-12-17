@@ -1,0 +1,2903 @@
+[
+ {
+  "name": "get_futures_coin_24hr_ticker_price_change_statistics",
+  "market": "coin",
+  "path": "/dapi/v1/ticker/24hr",
+  "label": "24 小时行情",
+  "params": [
+   {
+    "name": "pair",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_basis",
+  "market": "coin",
+  "path": "/futures/data/basis",
+  "label": "基差",
+  "params": [
+   {
+    "name": "contractType",
+    "required": true,
+    "type": "\"PERPETUAL\" | \"CURRENT_QUARTER\" | \"NEXT_QUARTER\"",
+    "enum": [
+     "PERPETUAL",
+     "CURRENT_QUARTER",
+     "NEXT_QUARTER"
+    ],
+    "label": "合约类型"
+   },
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "pair",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "period",
+    "required": true,
+    "type": "\"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"12h\" | \"1d\"",
+    "enum": [
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "12h",
+     "1d"
+    ],
+    "label": "统计周期"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_compressed_aggregate_trades_list",
+  "market": "coin",
+  "path": "/dapi/v1/aggTrades",
+  "label": "归集成交",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "fromId",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "起始成交 ID"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_continuous_contract_kline_candlestick_data",
+  "market": "coin",
+  "path": "/dapi/v1/continuousKlines",
+  "label": "连续合约 K 线",
+  "params": [
+   {
+    "name": "contractType",
+    "required": true,
+    "type": "\"PERPETUAL\" | \"CURRENT_QUARTER\" | \"NEXT_QUARTER\"",
+    "enum": [
+     "PERPETUAL",
+     "CURRENT_QUARTER",
+     "NEXT_QUARTER"
+    ],
+    "label": "合约类型"
+   },
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "pair",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_exchange_information",
+  "market": "coin",
+  "path": "/dapi/v1/exchangeInfo",
+  "label": "交易规则与交易对",
+  "params": []
+ },
+ {
+  "name": "get_futures_coin_funding_rate_history_of_perpetual_futures",
+  "market": "coin",
+  "path": "/dapi/v1/fundingRate",
+  "label": "历史资金费率",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_funding_rate_info",
+  "market": "coin",
+  "path": "/dapi/v1/fundingInfo",
+  "label": "资金费率规则",
+  "params": []
+ },
+ {
+  "name": "get_futures_coin_index_price_and_mark_price",
+  "market": "coin",
+  "path": "/dapi/v1/premiumIndex",
+  "label": "指数价与标记价",
+  "params": [
+   {
+    "name": "pair",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_index_price_kline_candlestick_data",
+  "market": "coin",
+  "path": "/dapi/v1/indexPriceKlines",
+  "label": "指数价格 K 线",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "pair",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_kline_candlestick_data",
+  "market": "coin",
+  "path": "/dapi/v1/klines",
+  "label": "K 线",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_long_short_ratio",
+  "market": "coin",
+  "path": "/futures/data/globalLongShortAccountRatio",
+  "label": "多空账户比",
+  "params": [
+   {
+    "name": "contractType",
+    "required": false,
+    "type": "\"PERPETUAL\" | \"CURRENT_QUARTER\" | \"NEXT_QUARTER\"",
+    "enum": [
+     "PERPETUAL",
+     "CURRENT_QUARTER",
+     "NEXT_QUARTER"
+    ],
+    "label": "合约类型"
+   },
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "pair",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "period",
+    "required": true,
+    "type": "\"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"12h\" | \"1d\"",
+    "enum": [
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "12h",
+     "1d"
+    ],
+    "label": "统计周期"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_mark_price_kline_candlestick_data",
+  "market": "coin",
+  "path": "/dapi/v1/markPriceKlines",
+  "label": "标记价格 K 线",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_open_interest",
+  "market": "coin",
+  "path": "/dapi/v1/openInterest",
+  "label": "当前持仓量",
+  "params": [
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_open_interest_statistics",
+  "market": "coin",
+  "path": "/futures/data/openInterestHist",
+  "label": "历史持仓量",
+  "params": [
+   {
+    "name": "contractType",
+    "required": false,
+    "type": "\"PERPETUAL\" | \"CURRENT_QUARTER\" | \"NEXT_QUARTER\"",
+    "enum": [
+     "PERPETUAL",
+     "CURRENT_QUARTER",
+     "NEXT_QUARTER"
+    ],
+    "label": "合约类型"
+   },
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "pair",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "period",
+    "required": true,
+    "type": "\"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"12h\" | \"1d\"",
+    "enum": [
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "12h",
+     "1d"
+    ],
+    "label": "统计周期"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_order_book",
+  "market": "coin",
+  "path": "/dapi/v1/depth",
+  "label": "深度盘口",
+  "params": [
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_premium_index_kline_data",
+  "market": "coin",
+  "path": "/dapi/v1/premiumIndexKlines",
+  "label": "溢价指数 K 线",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_recent_trades_list",
+  "market": "coin",
+  "path": "/dapi/v1/trades",
+  "label": "最新成交",
+  "params": [
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_symbol_order_book_ticker",
+  "market": "coin",
+  "path": "/dapi/v1/ticker/bookTicker",
+  "label": "最优买卖价",
+  "params": [
+   {
+    "name": "pair",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_symbol_price_ticker",
+  "market": "coin",
+  "path": "/dapi/v1/ticker/price",
+  "label": "最新价格",
+  "params": [
+   {
+    "name": "pair",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_taker_buy_sell_volume",
+  "market": "coin",
+  "path": "/futures/data/takerBuySellVol",
+  "label": "主动买卖量",
+  "params": [
+   {
+    "name": "contractType",
+    "required": true,
+    "type": "\"ALL\" | \"PERPETUAL\" | \"CURRENT_QUARTER\" | \"NEXT_QUARTER\"",
+    "enum": [
+     "ALL",
+     "PERPETUAL",
+     "CURRENT_QUARTER",
+     "NEXT_QUARTER"
+    ],
+    "label": "合约类型"
+   },
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "pair",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "period",
+    "required": true,
+    "type": "\"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"12h\" | \"1d\"",
+    "enum": [
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "12h",
+     "1d"
+    ],
+    "label": "统计周期"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_top_trader_long_short_ratio_accounts",
+  "market": "coin",
+  "path": "/futures/data/topLongShortAccountRatio",
+  "label": "大户多空账户比",
+  "params": [
+   {
+    "name": "contractType",
+    "required": false,
+    "type": "\"PERPETUAL\" | \"CURRENT_QUARTER\" | \"NEXT_QUARTER\"",
+    "enum": [
+     "PERPETUAL",
+     "CURRENT_QUARTER",
+     "NEXT_QUARTER"
+    ],
+    "label": "合约类型"
+   },
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "pair",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "period",
+    "required": true,
+    "type": "\"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"12h\" | \"1d\"",
+    "enum": [
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "12h",
+     "1d"
+    ],
+    "label": "统计周期"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_coin_top_trader_long_short_ratio_positions",
+  "market": "coin",
+  "path": "/futures/data/topLongShortPositionRatio",
+  "label": "大户多空持仓比",
+  "params": [
+   {
+    "name": "contractType",
+    "required": false,
+    "type": "\"PERPETUAL\" | \"CURRENT_QUARTER\" | \"NEXT_QUARTER\"",
+    "enum": [
+     "PERPETUAL",
+     "CURRENT_QUARTER",
+     "NEXT_QUARTER"
+    ],
+    "label": "合约类型"
+   },
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "pair",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "period",
+    "required": true,
+    "type": "\"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"12h\" | \"1d\"",
+    "enum": [
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "12h",
+     "1d"
+    ],
+    "label": "统计周期"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_24hr_ticker_price_change_statistics",
+  "market": "futures",
+  "path": "/fapi/v1/ticker/24hr",
+  "label": "24 小时行情",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_asset_index",
+  "market": "futures",
+  "path": "/fapi/v1/assetIndex",
+  "label": "资产指数",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_auto_deleveraging_risk",
+  "market": "futures",
+  "path": "/fapi/v1/symbolAdlRisk",
+  "label": "自动减仓风险",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_basis",
+  "market": "futures",
+  "path": "/futures/data/basis",
+  "label": "基差",
+  "params": [
+   {
+    "name": "contractType",
+    "required": true,
+    "type": "\"PERPETUAL\" | \"CURRENT_QUARTER\" | \"NEXT_QUARTER\"",
+    "enum": [
+     "PERPETUAL",
+     "CURRENT_QUARTER",
+     "NEXT_QUARTER"
+    ],
+    "label": "合约类型"
+   },
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "pair",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "period",
+    "required": true,
+    "type": "\"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"12h\" | \"1d\"",
+    "enum": [
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "12h",
+     "1d"
+    ],
+    "label": "统计周期"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_composite_index_symbol_information",
+  "market": "futures",
+  "path": "/fapi/v1/indexInfo",
+  "label": "综合指数成分",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_compressed_aggregate_trades_list",
+  "market": "futures",
+  "path": "/fapi/v1/aggTrades",
+  "label": "归集成交",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "fromId",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "起始成交 ID"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_continuous_contract_kline_candlestick_data",
+  "market": "futures",
+  "path": "/fapi/v1/continuousKlines",
+  "label": "连续合约 K 线",
+  "params": [
+   {
+    "name": "contractType",
+    "required": true,
+    "type": "\"PERPETUAL\" | \"CURRENT_QUARTER\" | \"NEXT_QUARTER\" | \"TRADIFI_PERPETUAL\"",
+    "enum": [
+     "PERPETUAL",
+     "CURRENT_QUARTER",
+     "NEXT_QUARTER",
+     "TRADIFI_PERPETUAL"
+    ],
+    "label": "合约类型"
+   },
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1s\" | \"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1s",
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "pair",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_exchange_information",
+  "market": "futures",
+  "path": "/fapi/v1/exchangeInfo",
+  "label": "交易规则与交易对",
+  "params": []
+ },
+ {
+  "name": "get_futures_usds_funding_rate_history",
+  "market": "futures",
+  "path": "/fapi/v1/fundingRate",
+  "label": "历史资金费率",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_funding_rate_info",
+  "market": "futures",
+  "path": "/fapi/v1/fundingInfo",
+  "label": "资金费率规则",
+  "params": []
+ },
+ {
+  "name": "get_futures_usds_index_price_kline_candlestick_data",
+  "market": "futures",
+  "path": "/fapi/v1/indexPriceKlines",
+  "label": "指数价格 K 线",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "pair",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_kline_candlestick_data",
+  "market": "futures",
+  "path": "/fapi/v1/klines",
+  "label": "K 线",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_long_short_ratio",
+  "market": "futures",
+  "path": "/futures/data/globalLongShortAccountRatio",
+  "label": "多空账户比",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "period",
+    "required": true,
+    "type": "\"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"12h\" | \"1d\"",
+    "enum": [
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "12h",
+     "1d"
+    ],
+    "label": "统计周期"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_mark_price",
+  "market": "futures",
+  "path": "/fapi/v1/premiumIndex",
+  "label": "标记价与资金费率",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_mark_price_kline_candlestick_data",
+  "market": "futures",
+  "path": "/fapi/v1/markPriceKlines",
+  "label": "标记价格 K 线",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_open_interest",
+  "market": "futures",
+  "path": "/fapi/v1/openInterest",
+  "label": "当前持仓量",
+  "params": [
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_open_interest_statistics",
+  "market": "futures",
+  "path": "/futures/data/openInterestHist",
+  "label": "历史持仓量",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "period",
+    "required": true,
+    "type": "\"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"12h\" | \"1d\"",
+    "enum": [
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "12h",
+     "1d"
+    ],
+    "label": "统计周期"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_order_book",
+  "market": "futures",
+  "path": "/fapi/v1/depth",
+  "label": "深度盘口",
+  "params": [
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_premium_index_kline_data",
+  "market": "futures",
+  "path": "/fapi/v1/premiumIndexKlines",
+  "label": "溢价指数 K 线",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_quarterly_contract_settlement_price",
+  "market": "futures",
+  "path": "/futures/data/delivery-price",
+  "label": "交割合约结算价",
+  "params": [
+   {
+    "name": "pair",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_recent_trades_list",
+  "market": "futures",
+  "path": "/fapi/v1/trades",
+  "label": "最新成交",
+  "params": [
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_retail_price_index_order_book",
+  "market": "futures",
+  "path": "/fapi/v1/rpiDepth",
+  "label": "RPI 盘口",
+  "params": [
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_symbol_order_book_ticker",
+  "market": "futures",
+  "path": "/fapi/v1/ticker/bookTicker",
+  "label": "最优买卖价",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_symbol_price_ticker",
+  "market": "futures",
+  "path": "/fapi/v1/ticker/price",
+  "label": "最新价格",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_symbol_price_ticker_v2",
+  "market": "futures",
+  "path": "/fapi/v2/ticker/price",
+  "label": "最新价格 V2",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_taker_buy_sell_volume",
+  "market": "futures",
+  "path": "/futures/data/takerlongshortRatio",
+  "label": "主动买卖量",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "period",
+    "required": true,
+    "type": "\"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"12h\" | \"1d\"",
+    "enum": [
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "12h",
+     "1d"
+    ],
+    "label": "统计周期"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_futures_usds_trading_schedule",
+  "market": "futures",
+  "path": "/fapi/v1/tradingSchedule",
+  "label": "交易时段",
+  "params": []
+ },
+ {
+  "name": "get_options_24hr_ticker_price_change_statistics",
+  "market": "options",
+  "path": "/eapi/v1/ticker",
+  "label": "24 小时行情",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_options_exchange_information",
+  "market": "options",
+  "path": "/eapi/v1/exchangeInfo",
+  "label": "交易规则与交易对",
+  "params": []
+ },
+ {
+  "name": "get_options_historical_exercise_records",
+  "market": "options",
+  "path": "/eapi/v1/exerciseHistory",
+  "label": "历史行权",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "underlying",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "标的资产"
+   }
+  ]
+ },
+ {
+  "name": "get_options_index_price",
+  "market": "options",
+  "path": "/eapi/v1/index",
+  "label": "期权指数价",
+  "params": [
+   {
+    "name": "underlying",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "标的资产"
+   }
+  ]
+ },
+ {
+  "name": "get_options_kline_candlestick_data",
+  "market": "options",
+  "path": "/eapi/v1/klines",
+  "label": "K 线",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_options_open_interest",
+  "market": "options",
+  "path": "/eapi/v1/openInterest",
+  "label": "当前持仓量",
+  "params": [
+   {
+    "name": "expiration",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "到期日"
+   },
+   {
+    "name": "underlyingAsset",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "underlyingAsset"
+   }
+  ]
+ },
+ {
+  "name": "get_options_option_mark_price",
+  "market": "options",
+  "path": "/eapi/v1/mark",
+  "label": "期权标记价与希腊值",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_options_order_book",
+  "market": "options",
+  "path": "/eapi/v1/depth",
+  "label": "深度盘口",
+  "params": [
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_options_recent_block_trades_list",
+  "market": "options",
+  "path": "/eapi/v1/blockTrades",
+  "label": "大宗成交",
+  "params": [
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_options_recent_trades_list",
+  "market": "options",
+  "path": "/eapi/v1/trades",
+  "label": "最新成交",
+  "params": [
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_24hr_ticker_price_change_statistics",
+  "market": "spot",
+  "path": "/api/v3/ticker/24hr",
+  "label": "24 小时行情",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   },
+   {
+    "name": "symbolStatus",
+    "required": false,
+    "type": "\"TRADING\" | \"HALT\" | \"BREAK\" | \"CANCEL_ONLY\"",
+    "enum": [
+     "TRADING",
+     "HALT",
+     "BREAK",
+     "CANCEL_ONLY"
+    ],
+    "label": "交易状态"
+   },
+   {
+    "name": "symbols",
+    "required": false,
+    "type": "Array<string>",
+    "enum": [],
+    "label": "多个交易对（JSON 数组）"
+   },
+   {
+    "name": "type",
+    "required": false,
+    "type": "\"FULL\" | \"MINI\"",
+    "enum": [
+     "FULL",
+     "MINI"
+    ],
+    "label": "返回类型"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_compressed_aggregate_trades_list",
+  "market": "spot",
+  "path": "/api/v3/aggTrades",
+  "label": "归集成交",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "fromId",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "起始成交 ID"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_current_average_price",
+  "market": "spot",
+  "path": "/api/v3/avgPrice",
+  "label": "平均价格",
+  "params": [
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_exchange_information",
+  "market": "spot",
+  "path": "/api/v3/exchangeInfo",
+  "label": "交易规则与交易对",
+  "params": [
+   {
+    "name": "permissions",
+    "required": false,
+    "type": "Array<\"SPOT\" | \"MARGIN\" | \"LEVERAGED\" | \"TRD_GRP_002\" | \"TRD_GRP_003\" | \"TRD_GRP_004\" | \"TRD_GRP_005\" | \"TRD_GRP_006\" | \"TRD_GRP_007\" | \"TRD_GRP_008\" | \"TRD_GRP_009\" | \"TRD_GRP_010\" | \"TRD_GRP_011\" | \"TRD_GRP_012\" | \"TRD_GRP_013\" | \"TRD_GRP_014\" | \"TRD_GRP_015\" | \"TRD_GRP_016\" | \"TRD_GRP_017\" | \"TRD_GRP_018\" | \"TRD_GRP_019\" | \"TRD_GRP_020\" | \"TRD_GRP_021\" | \"TRD_GRP_022\" | \"TRD_GRP_023\" | \"TRD_GRP_024\" | \"TRD_GRP_025\">",
+    "enum": [
+     "SPOT",
+     "MARGIN",
+     "LEVERAGED",
+     "TRD_GRP_002",
+     "TRD_GRP_003",
+     "TRD_GRP_004",
+     "TRD_GRP_005",
+     "TRD_GRP_006",
+     "TRD_GRP_007",
+     "TRD_GRP_008",
+     "TRD_GRP_009",
+     "TRD_GRP_010",
+     "TRD_GRP_011",
+     "TRD_GRP_012",
+     "TRD_GRP_013",
+     "TRD_GRP_014",
+     "TRD_GRP_015",
+     "TRD_GRP_016",
+     "TRD_GRP_017",
+     "TRD_GRP_018",
+     "TRD_GRP_019",
+     "TRD_GRP_020",
+     "TRD_GRP_021",
+     "TRD_GRP_022",
+     "TRD_GRP_023",
+     "TRD_GRP_024",
+     "TRD_GRP_025"
+    ],
+    "label": "permissions"
+   },
+   {
+    "name": "showPermissionSets",
+    "required": false,
+    "type": "boolean",
+    "enum": [],
+    "label": "showPermissionSets"
+   },
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   },
+   {
+    "name": "symbolStatus",
+    "required": false,
+    "type": "\"TRADING\" | \"HALT\" | \"BREAK\" | \"CANCEL_ONLY\"",
+    "enum": [
+     "TRADING",
+     "HALT",
+     "BREAK",
+     "CANCEL_ONLY"
+    ],
+    "label": "交易状态"
+   },
+   {
+    "name": "symbols",
+    "required": false,
+    "type": "Array<string>",
+    "enum": [],
+    "label": "多个交易对（JSON 数组）"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_historical_block_trades__market_data",
+  "market": "spot",
+  "path": "/api/v3/historicalBlockTrades",
+  "label": "历史大宗成交",
+  "params": [
+   {
+    "name": "fromId",
+    "required": true,
+    "type": "number",
+    "enum": [],
+    "label": "起始成交 ID"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_kline_candlestick_data",
+  "market": "spot",
+  "path": "/api/v3/klines",
+  "label": "K 线",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1s\" | \"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1s",
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   },
+   {
+    "name": "timeZone",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "时区"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_old_trade_lookup",
+  "market": "spot",
+  "path": "/api/v3/historicalTrades",
+  "label": "历史成交",
+  "params": [
+   {
+    "name": "fromId",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "起始成交 ID"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_order_book",
+  "market": "spot",
+  "path": "/api/v3/depth",
+  "label": "深度盘口",
+  "params": [
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   },
+   {
+    "name": "symbolStatus",
+    "required": false,
+    "type": "\"TRADING\" | \"HALT\" | \"BREAK\" | \"CANCEL_ONLY\"",
+    "enum": [
+     "TRADING",
+     "HALT",
+     "BREAK",
+     "CANCEL_ONLY"
+    ],
+    "label": "交易状态"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_recent_trades_list",
+  "market": "spot",
+  "path": "/api/v3/trades",
+  "label": "最新成交",
+  "params": [
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_rolling_window_price_change_statistics",
+  "market": "spot",
+  "path": "/api/v3/ticker",
+  "label": "滚动窗口涨跌幅",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   },
+   {
+    "name": "symbolStatus",
+    "required": false,
+    "type": "\"TRADING\" | \"HALT\" | \"BREAK\" | \"CANCEL_ONLY\"",
+    "enum": [
+     "TRADING",
+     "HALT",
+     "BREAK",
+     "CANCEL_ONLY"
+    ],
+    "label": "交易状态"
+   },
+   {
+    "name": "symbols",
+    "required": false,
+    "type": "Array<string>",
+    "enum": [],
+    "label": "多个交易对（JSON 数组）"
+   },
+   {
+    "name": "type",
+    "required": false,
+    "type": "\"FULL\" | \"MINI\"",
+    "enum": [
+     "FULL",
+     "MINI"
+    ],
+    "label": "返回类型"
+   },
+   {
+    "name": "windowSize",
+    "required": false,
+    "type": "\"1m\" | \"2m\" | \"3m\" | \"4m\" | \"5m\" | \"6m\" | \"7m\" | \"8m\" | \"9m\" | \"10m\" | \"11m\" | \"12m\" | \"13m\" | \"14m\" | \"15m\" | \"16m\" | \"17m\" | \"18m\" | \"19m\" | \"20m\" | \"21m\" | \"22m\" | \"23m\" | \"24m\" | \"25m\" | \"26m\" | \"27m\" | \"28m\" | \"29m\" | \"30m\" | \"31m\" | \"32m\" | \"33m\" | \"34m\" | \"35m\" | \"36m\" | \"37m\" | \"38m\" | \"39m\" | \"40m\" | \"41m\" | \"42m\" | \"43m\" | \"44m\" | \"45m\" | \"46m\" | \"47m\" | \"48m\" | \"49m\" | \"50m\" | \"51m\" | \"52m\" | \"53m\" | \"54m\" | \"55m\" | \"56m\" | \"57m\" | \"58m\" | \"59m\" | \"1h\" | \"2h\" | \"3h\" | \"4h\" | \"5h\" | \"6h\" | \"7h\" | \"8h\" | \"9h\" | \"10h\" | \"11h\" | \"12h\" | \"13h\" | \"14h\" | \"15h\" | \"16h\" | \"17h\" | \"18h\" | \"19h\" | \"20h\" | \"21h\" | \"22h\" | \"23h\" | \"1d\" | \"2d\" | \"3d\" | \"4d\" | \"5d\" | \"6d\" | \"7d\"",
+    "enum": [
+     "1m",
+     "2m",
+     "3m",
+     "4m",
+     "5m",
+     "6m",
+     "7m",
+     "8m",
+     "9m",
+     "10m",
+     "11m",
+     "12m",
+     "13m",
+     "14m",
+     "15m",
+     "16m",
+     "17m",
+     "18m",
+     "19m",
+     "20m",
+     "21m",
+     "22m",
+     "23m",
+     "24m",
+     "25m",
+     "26m",
+     "27m",
+     "28m",
+     "29m",
+     "30m",
+     "31m",
+     "32m",
+     "33m",
+     "34m",
+     "35m",
+     "36m",
+     "37m",
+     "38m",
+     "39m",
+     "40m",
+     "41m",
+     "42m",
+     "43m",
+     "44m",
+     "45m",
+     "46m",
+     "47m",
+     "48m",
+     "49m",
+     "50m",
+     "51m",
+     "52m",
+     "53m",
+     "54m",
+     "55m",
+     "56m",
+     "57m",
+     "58m",
+     "59m",
+     "1h",
+     "2h",
+     "3h",
+     "4h",
+     "5h",
+     "6h",
+     "7h",
+     "8h",
+     "9h",
+     "10h",
+     "11h",
+     "12h",
+     "13h",
+     "14h",
+     "15h",
+     "16h",
+     "17h",
+     "18h",
+     "19h",
+     "20h",
+     "21h",
+     "22h",
+     "23h",
+     "1d",
+     "2d",
+     "3d",
+     "4d",
+     "5d",
+     "6d",
+     "7d"
+    ],
+    "label": "滚动窗口"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_symbol_order_book_ticker",
+  "market": "spot",
+  "path": "/api/v3/ticker/bookTicker",
+  "label": "最优买卖价",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   },
+   {
+    "name": "symbolStatus",
+    "required": false,
+    "type": "\"TRADING\" | \"HALT\" | \"BREAK\" | \"CANCEL_ONLY\"",
+    "enum": [
+     "TRADING",
+     "HALT",
+     "BREAK",
+     "CANCEL_ONLY"
+    ],
+    "label": "交易状态"
+   },
+   {
+    "name": "symbols",
+    "required": false,
+    "type": "Array<string>",
+    "enum": [],
+    "label": "多个交易对（JSON 数组）"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_symbol_price_ticker",
+  "market": "spot",
+  "path": "/api/v3/ticker/price",
+  "label": "最新价格",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   },
+   {
+    "name": "symbolStatus",
+    "required": false,
+    "type": "\"TRADING\" | \"HALT\" | \"BREAK\" | \"CANCEL_ONLY\"",
+    "enum": [
+     "TRADING",
+     "HALT",
+     "BREAK",
+     "CANCEL_ONLY"
+    ],
+    "label": "交易状态"
+   },
+   {
+    "name": "symbols",
+    "required": false,
+    "type": "Array<string>",
+    "enum": [],
+    "label": "多个交易对（JSON 数组）"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_trading_day_ticker",
+  "market": "spot",
+  "path": "/api/v3/ticker/tradingDay",
+  "label": "交易日行情",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   },
+   {
+    "name": "symbolStatus",
+    "required": false,
+    "type": "\"TRADING\" | \"HALT\" | \"BREAK\" | \"CANCEL_ONLY\"",
+    "enum": [
+     "TRADING",
+     "HALT",
+     "BREAK",
+     "CANCEL_ONLY"
+    ],
+    "label": "交易状态"
+   },
+   {
+    "name": "symbols",
+    "required": false,
+    "type": "Array<string>",
+    "enum": [],
+    "label": "多个交易对（JSON 数组）"
+   },
+   {
+    "name": "timeZone",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "时区"
+   },
+   {
+    "name": "type",
+    "required": false,
+    "type": "\"FULL\" | \"MINI\"",
+    "enum": [
+     "FULL",
+     "MINI"
+    ],
+    "label": "返回类型"
+   }
+  ]
+ },
+ {
+  "name": "get_spot_ui_kline_candlestick_data",
+  "market": "spot",
+  "path": "/api/v3/uiKlines",
+  "label": "展示 K 线",
+  "params": [
+   {
+    "name": "endTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "结束时间（毫秒）"
+   },
+   {
+    "name": "interval",
+    "required": true,
+    "type": "\"1s\" | \"1m\" | \"3m\" | \"5m\" | \"15m\" | \"30m\" | \"1h\" | \"2h\" | \"4h\" | \"6h\" | \"8h\" | \"12h\" | \"1d\" | \"3d\" | \"1w\" | \"1M\"",
+    "enum": [
+     "1s",
+     "1m",
+     "3m",
+     "5m",
+     "15m",
+     "30m",
+     "1h",
+     "2h",
+     "4h",
+     "6h",
+     "8h",
+     "12h",
+     "1d",
+     "3d",
+     "1w",
+     "1M"
+    ],
+    "label": "K 线周期"
+   },
+   {
+    "name": "limit",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "条数"
+   },
+   {
+    "name": "startTime",
+    "required": false,
+    "type": "number",
+    "enum": [],
+    "label": "开始时间（毫秒）"
+   },
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   },
+   {
+    "name": "timeZone",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "时区"
+   }
+  ]
+ },
+ {
+  "name": "hot_category",
+  "market": "reports",
+  "path": "",
+  "label": "热门板块",
+  "params": []
+ },
+ {
+  "name": "hot_coin",
+  "market": "reports",
+  "path": "",
+  "label": "热门币种与大户动向",
+  "params": [
+   {
+    "name": "rank_type",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "排行类型"
+   }
+  ]
+ },
+ {
+  "name": "list_futures_usds_all_convert_pairs",
+  "market": "futures",
+  "path": "/fapi/v1/convert/exchangeInfo",
+  "label": "可兑换资产对",
+  "params": [
+   {
+    "name": "fromAsset",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "原资产"
+   },
+   {
+    "name": "toAsset",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "目标资产"
+   }
+  ]
+ },
+ {
+  "name": "market_overview",
+  "market": "reports",
+  "path": "",
+  "label": "市场综述",
+  "params": [
+   {
+    "name": "lang",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "语言"
+   }
+  ]
+ },
+ {
+  "name": "query_futures_coin_index_price_constituents",
+  "market": "coin",
+  "path": "/dapi/v1/constituents",
+  "label": "指数价格成分",
+  "params": [
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "query_futures_usds_index_price_constituents",
+  "market": "futures",
+  "path": "/fapi/v1/constituents",
+  "label": "指数价格成分",
+  "params": [
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "query_futures_usds_insurance_fund_balance_snapshot",
+  "market": "futures",
+  "path": "/fapi/v1/insuranceBalance",
+  "label": "保险基金余额",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "query_spot_execution_rules",
+  "market": "spot",
+  "path": "/api/v3/executionRules",
+  "label": "执行规则",
+  "params": [
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   },
+   {
+    "name": "symbolStatus",
+    "required": false,
+    "type": "\"TRADING\" | \"HALT\" | \"BREAK\" | \"CANCEL_ONLY\"",
+    "enum": [
+     "TRADING",
+     "HALT",
+     "BREAK",
+     "CANCEL_ONLY"
+    ],
+    "label": "交易状态"
+   },
+   {
+    "name": "symbols",
+    "required": false,
+    "type": "Array<string>",
+    "enum": [],
+    "label": "多个交易对（JSON 数组）"
+   }
+  ]
+ },
+ {
+  "name": "query_spot_reference_price",
+  "market": "spot",
+  "path": "/api/v3/referencePrice",
+  "label": "参考价格",
+  "params": [
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ },
+ {
+  "name": "query_spot_reference_price_calculation",
+  "market": "spot",
+  "path": "/api/v3/referencePrice/calculation",
+  "label": "参考价格计算方式",
+  "params": [
+   {
+    "name": "symbol",
+    "required": true,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   },
+   {
+    "name": "symbolStatus",
+    "required": false,
+    "type": "\"TRADING\" | \"HALT\" | \"BREAK\" | \"CANCEL_ONLY\"",
+    "enum": [
+     "TRADING",
+     "HALT",
+     "BREAK",
+     "CANCEL_ONLY"
+    ],
+    "label": "交易状态"
+   }
+  ]
+ },
+ {
+  "name": "token_quote",
+  "market": "reports",
+  "path": "",
+  "label": "代币 AI 分析",
+  "params": [
+   {
+    "name": "lang",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "语言"
+   },
+   {
+    "name": "symbol",
+    "required": false,
+    "type": "string",
+    "enum": [],
+    "label": "交易对"
+   }
+  ]
+ }
+]

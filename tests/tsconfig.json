@@ -1,0 +1,1 @@
+{"compilerOptions":{"module":"Node16","moduleResolution":"Node16","target":"ES2022","lib":["ES2022","DOM"],"strict":true,"skipLibCheck":true,"types":["node"],"rootDir":"..","outDir":"../dist/spec"},"include":["*.test.ts"]}
